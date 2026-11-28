@@ -12,7 +12,11 @@ Built live with Claude Code from a single prompt in my video on building iOS app
 | --- | --- | --- | --- |
 | <img src="docs/screenshots/today.png" width="200" alt="Today screen: Pip asleep in a beanie, level and XP bar, the weekly goal and the daily checklist."> | <img src="docs/screenshots/lookback.png" width="200" alt="Look back screen: a month calendar with a mood face on each day that had a check-in."> | <img src="docs/screenshots/wardrobe.png" width="200" alt="Wardrobe screen: Pip with a grid of body colors, one still locked."> | <img src="docs/screenshots/journey.png" width="200" alt="Journey screen: streak, total XP and weekly goal counts above the evolution path."> |
 
-These are the real app in the iOS Simulator (iPhone 17 Pro, iOS 26.5), filled with the made-up history the Debug build generates. To get the same screens, see [Debug launch arguments](#debug-launch-arguments).
+| First launch | Level up | Timeline |
+| --- | --- | --- |
+| <img src="docs/screenshots/hatch.png" width="200" alt="First launch: a speckled egg under the words Someone's about to meet you, tap the egg."> | <img src="docs/screenshots/levelup.png" width="200" alt="Level-up screen: Pip grinning under the word Evolved, with a card reading Level 12, Pip is now Radiant."> | <img src="docs/screenshots/timeline.png" width="200" alt="Look back in timeline mode: a search field, filters, and each day's check-in and three good things in a list."> |
+
+These are the real app in the iOS Simulator (iPhone 17 Pro, iOS 26.5), filled with the made-up history the Debug build generates. The level-up screen was opened with `-levelup 12` on data that sits at level 9, which is why the bar behind it reads Lv 9. To get the same screens, see [Debug launch arguments](#debug-launch-arguments).
 
 ## Features
 
@@ -24,6 +28,36 @@ These are the real app in the iOS Simulator (iPhone 17 Pro, iOS 26.5), filled wi
 - **Journey**: streaks, weekly goal history, and the evolution path
 
 All data is stored locally on device in a JSON file. No account or network.
+
+## How progression works
+
+Each habit gives XP once a day. The feelings check-in gives 20, breathing and three good things give 15 each, and every other habit gives 10, so the eight starter habits add up to 100 XP a day.
+
+Going from one level to the next costs 60 XP at level 1 and 20 more at each level after that.
+
+| Level | Total XP | Unlocks |
+| --- | --- | --- |
+| 1 | 0 | Seedling. Mint, Peach and Sky colors, Round and Button eyes |
+| 2 | 60 | Belly pattern, Bow |
+| 3 | 140 | **Sprout**, Butter color |
+| 4 | 240 | Sparkly eyes, Beanie |
+| 5 | 360 | **Budding**, Freckles pattern |
+| 6 | 500 | Lilac color |
+| 7 | 660 | Glasses |
+| 8 | 840 | **In Bloom**, Spots pattern |
+| 9 | 1,040 | Rose color |
+| 10 | 1,260 | Starry eyes |
+| 11 | 1,500 | Headphones |
+| 12 | 1,760 | **Radiant** |
+| 14 | 2,340 | Midnight color |
+| 16 | 3,000 | **Legendary**, Crown |
+
+Bold names are the six evolution stages. Levels keep going past 16, with nothing further to unlock.
+
+- **Weekly goal**: a day counts as tended once three habits are done (or all of them, if the list has fewer than three). Five tended days in a week give 100 bonus XP. Undoing a habit so the week drops below five takes the bonus back.
+- **Streak**: any day with at least one habit done counts. A day that hasn't had one yet doesn't break the streak until it ends.
+
+These numbers are in `Tend/Model/Progression.swift`, `Models.swift` and `AppStore.swift`.
 
 ## Getting started
 
