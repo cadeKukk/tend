@@ -61,6 +61,14 @@ struct TodayView: View {
                 reward(store.data.habits[index], from: CGPoint(x: 350, y: 720))
                 return
             }
+            // `-flow <index>` opens the guided flow (check-in, breathing, three good things) of the habit at that index.
+            if let i = args.firstIndex(of: "-flow"), i + 1 < args.count, let index = Int(args[i + 1]),
+               store.data.habits.indices.contains(index), store.data.habits[index].kind != .simple {
+                try? await Task.sleep(for: .seconds(1))
+                pendingOrigin = CGPoint(x: 350, y: 720)
+                sheetHabit = store.data.habits[index]
+                return
+            }
             #endif
             try? await Task.sleep(for: .milliseconds(600))
             say(Lines.greeting(done: store.doneToday, total: store.data.habits.count, name: store.look.name))
