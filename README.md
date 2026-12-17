@@ -119,6 +119,7 @@ Debug builds accept these in **Edit Scheme → Run → Arguments** for quickly r
 | `-tab 2` | Open a specific tab (0–3) |
 | `-levelup 12` | Show the level-up celebration |
 | `-autotap 3` | Complete the habit at that index on launch |
+| `-flow 0` | Open the guided flow of the habit at that index on launch (0 check-in, 1 breathing, 2 three good things on the starter list) |
 | `-lookback timeline` | Open Look back in timeline mode (or pass days ago) |
 
 `-demo` makes new random data on every launch that includes it, so launch once with `-demo 9 -look rose,sparkle,belly,beanie`, then relaunch with only `-tab` to see the same data on each screen.
