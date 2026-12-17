@@ -29,6 +29,20 @@ These are the real app in the iOS Simulator (iPhone 17 Pro, iOS 26.5), filled wi
 
 All data is stored locally on device in a JSON file. No account or network.
 
+## Guided flows
+
+Three of the starter habits open a short sheet instead of ticking off with one tap. Finishing the sheet completes the habit.
+
+| Check-in | Breathing | Three good things |
+| --- | --- | --- |
+| <img src="docs/screenshots/checkin.png" width="200" alt="Check-in, first step: Pip asks How are you, really? above five mood faces from Rough to Great and a Continue button."> | <img src="docs/screenshots/breathe.png" width="200" alt="Breathing, before starting: Breathe with me, six slow breaths, about a minute, with Pip inside a dotted circle and a Start button."> | <img src="docs/screenshots/gratitude.png" width="200" alt="Three good things: three empty numbered fields with prompts and a Keep these button."> |
+
+- **Check-in** (20 XP) has three steps: pick a mood from Rough to Great, pick any words that fit from a list ordered to suit that mood, then add an optional note. If the mood is Rough or Low, the note step also shows a card with buttons to call or text 988. The entry is saved to Look back.
+- **Breathing** (15 XP) runs six breaths of 4 seconds in and 6 seconds out, one minute in all, with a dot for each breath. It can be stopped and restarted.
+- **Three good things** (15 XP) stays locked until all three fields are filled in, then saves them to Look back.
+
+These screenshots were opened with the `-flow` launch argument from [#1](https://github.com/cadeKukk/tend/pull/1), on the same made-up data as the ones above.
+
 ## How progression works
 
 Each habit gives XP once a day. The feelings check-in gives 20, breathing and three good things give 15 each, and every other habit gives 10, so the eight starter habits add up to 100 XP a day.
